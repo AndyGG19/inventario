@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h3>Agregar Tinte</h3>
+
+<form method="POST">
+
+<input name="codigo" placeholder="Codigo" required class="form-control"><br>
+<input name="marca" placeholder="Marca" required class="form-control"><br>
+<input name="color" placeholder="Color" required class="form-control"><br>
+<input name="cantidad" type="number" placeholder="Cantidad" required class="form-control"><br>
+<input name="stock" type="number" placeholder="Stock minimo" required class="form-control"><br>
+
+<button class="btn btn-success">Guardar</button>
+
+</form>
+
+{% endblock %}

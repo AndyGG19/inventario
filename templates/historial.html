@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h3>Historial de Consumo</h3>
+
+<table class="table table-striped">
+
+<tr>
+<th>Codigo</th>
+<th>Fecha</th>
+<th>Cantidad</th>
+</tr>
+
+{% for h in datos %}
+<tr>
+<td>{{h.codigo}}</td>
+<td>{{h.fecha}}</td>
+<td>{{h.cantidad}}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

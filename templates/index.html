@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<form method="GET">
+<input name="buscar" placeholder="Buscar">
+<button class="btn btn-primary">Buscar</button>
+</form>
+
+<table class="table table-bordered mt-3">
+
+<tr>
+<th>Codigo</th>
+<th>Marca</th>
+<th>Color</th>
+<th>Cantidad</th>
+<th>Estado</th>
+<th>Acciones</th>
+</tr>
+
+{% for t in tintes %}
+<tr>
+
+<td>{{t.codigo}}</td>
+<td>{{t.marca}}</td>
+<td>{{t.color}}</td>
+<td>{{t.cantidad}}</td>
+
+<td>
+{% if t.cantidad <= t.stock_minimo %}
+<span class="text-danger">⚠ Reponer</span>
+{% else %}
+OK
+{% endif %}
+</td>
+
+<td>
+<a class="btn btn-warning" href="/editar/{{t.id}}">Editar</a>
+<a class="btn btn-danger" href="/eliminar/{{t.id}}">Eliminar</a>
+<a class="btn btn-success" href="/consumir/{{t.id}}">Usar</a>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}
